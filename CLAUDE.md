@@ -3,7 +3,7 @@
 Read this first. It covers what the project is, how the user likes to work, how to build and test, how it fits together, and what's open.
 
 ## What it is
-**Ultimate Audio Viewer (UAV)**, formerly *DigiCheck Universal* / *Spectroscope*: an all-in-one tool for seeing and measuring music, inspired by RME DigiCheck NG but working with any interface. It's a native Windows C++20 / JUCE 9.0.6 app, a VST3 plugin, and a tiny **UAV Bridge** VST3.
+**Ultimate Audio Viewer (UAV)**, formerly *DigiCheck Universal* / *Spectroscope*: an all-in-one tool for seeing and measuring music, inspired by RME DigiCheck NG but working with any interface. It's a native Windows C++20 / JUCE 9.0.7 app, a VST3 plugin, and a tiny **UAV Bridge** VST3.
 - Pages: Spectrogram (reassigned), Analyzer (Bars constant-Q + FFT), Balance (tonal balance vs targets), Key (key / chords / melody via a transcription model), Scope (tempo-synced), Monitor (Insight-style loudness / levels / sound field / phase / history), Custom (several views in panes).
 - Extras: Ref (reference track), Link (plugin instances share tracks), Listen (band solo, plugin), Target Builder (separate exe), and the DAW bridge (below).
 - Personal, non-commercial use. The user has a Focusrite Scarlett 16i16 on Windows.

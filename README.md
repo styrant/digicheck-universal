@@ -213,7 +213,7 @@ set CXX=clang-cl
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_LINKER=lld-link -DCMAKE_AR=llvm-lib
 cmake --build build
 ```
-JUCE 9.0.6 and the transcription engine (muscriptor.cpp, which fetches ggml) are downloaded automatically. Without
+JUCE 9.0.7 and the transcription engine (muscriptor.cpp, which fetches ggml) are downloaded automatically. Without
 the Vulkan SDK the engine builds CPU-only. The version is `VERSION` (major.minor) plus the CI build number.
 
 Crash reports (`Source/CrashReport.*`): the app installs an unhandled-exception filter, the plugin a vectored handler limited to fatal exceptions in its own module (removed with its last instance); both write a minidump and a note to Documents\Ultimate Audio Viewer\Crashes. Release builds carry debug info (/Z7, /DEBUG) with the PDBs written to `build/symbols` and kept by CI as the `symbols` artifact (90 days).
