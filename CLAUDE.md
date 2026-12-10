@@ -7,7 +7,7 @@ Read this first. It covers what the project is, how the user likes to work, how 
 - Pages: Spectrogram (reassigned), Analyzer (Bars constant-Q + FFT), Balance (tonal balance vs targets), Key (key / chords / melody via a transcription model), Scope (tempo-synced), Monitor (Insight-style loudness / levels / sound field / phase / history), Custom (several views in panes).
 - Extras: Ref (reference track), Link (plugin instances share tracks), Listen (band solo, plugin), Target Builder (separate exe), and the DAW bridge (below).
 - Personal, non-commercial use. The user has a Focusrite Scarlett 16i16 on Windows.
-- Repo: `styrant/digicheck-universal` (the name stays). It's temporarily public.
+- Repo: `styrant/Ultimate-Audio-Viewer` (renamed from `digicheck-universal` in Dec 2026; old links redirect). It's temporarily public.
 - `docs/MANUAL.md` is the user manual. Keep it in step with features, and with the help and tooltip text in the UI.
 
 ## How the user wants to work
@@ -19,7 +19,7 @@ Read this first. It covers what the project is, how the user likes to work, how 
   Claude-Session: https://claude.ai/code/session_01SfLb2kwvzXQvXFtMgtQmM7
   ```
   (or this session's own attribution lines, if Claude Code supplies them).
-- **Change log:** every commit adds an entry at the top of `CHANGELOG.txt`: the version it will build (1.3 + the next CI run number: `gh run list --limit 1` + 1), the time in US Central (CST, 12-hour), and one or two plain lines on the feature or fix.
+- **Change log:** every commit adds an entry at the top of `CHANGELOG.txt`: the version it will build (see Version under Build: major.minor + (next CI run number - VERSION line 2)), the time in US Central (CST, 12-hour), and one or two plain lines on the feature or fix.
 - **Things never to do:**
   - Never put signing credentials in code; they belong only in GitHub secrets.
   - Never bundle the transcription model. It's downloaded inside the app and its license is non-commercial.
@@ -46,7 +46,8 @@ cmake --build build --parallel
   - `Ultimate Audio Viewer Target Builder.exe`
 - PDBs go to `build/symbols`.
 - Installer: Inno Setup, `installer/UltimateAudioViewer.iss`.
-- Version is `VERSION` (1.3) plus the CI run number; local builds are `.0`.
+- Version: `VERSION` line 1 is major.minor (1.4); line 2 is the CI run number that minor version started at. The patch is run number minus line 2 (1.4.0, 1.4.1, ...); local builds are `.0`. For a new minor version, set line 1 and put the next run number on line 2.
+- Official releases: CI always publishes the rolling **latest** pre-release; a milestone also gets a permanent full release tagged `vX.Y.Z` with the same files.
 
 ## Tests (all in CMakeLists.txt; CI runs them)
 - **Console tests:** `dsp_test`, `loudness_test`, `analyzer_dsp_test`, `key_test` (and with `KEYNET_NO_AVX2=1`), `balance_test`, `harmony_test`, `transcribe_test`, `player_test`, `fft_test`, `monitor_test`, `scope_test`, `isolator_test`, `target_loader_test`.

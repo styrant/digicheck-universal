@@ -325,7 +325,7 @@ void BottomBar::setUpdateAvailable (const juce::String& v)
     updateBtn.setButtonText (v + " available");
     updateBtn.setTooltip ("A newer build (" + v + ") is on GitHub: open the download page");
     updateBtn.setColour (juce::TextButton::buttonColourId, juce::Colour (0xff2f6b3f));
-    updateBtn.onClick = [] { juce::URL ("https://github.com/styrant/digicheck-universal/releases/tag/latest").launchInDefaultBrowser(); };
+    updateBtn.onClick = [] { juce::URL ("https://github.com/styrant/Ultimate-Audio-Viewer/releases/tag/latest").launchInDefaultBrowser(); };
     addAndMakeVisible (updateBtn);
     resized();
 }

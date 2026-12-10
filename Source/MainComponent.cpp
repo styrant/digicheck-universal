@@ -230,7 +230,7 @@ MainComponent::MainComponent (juce::PropertiesFile& p, Core& c, AnalysisEngine& 
     frameclock::capHz = settings.fpsCap;
 
     manualBtn.setTooltip ("Open the user manual (in your web browser)");
-    manualBtn.onClick = [] { juce::URL ("https://github.com/styrant/digicheck-universal/blob/main/docs/MANUAL.md").launchInDefaultBrowser(); };
+    manualBtn.onClick = [] { juce::URL ("https://github.com/styrant/Ultimate-Audio-Viewer/blob/main/docs/MANUAL.md").launchInDefaultBrowser(); };
     options.addAndMakeVisible (manualBtn);
     copyImgBtn.setTooltip ("Copy the page as an image (Ctrl+C; on the Custom page Ctrl+Shift+C copies the pane last clicked). "
                            "It's also saved in Documents\\Ultimate Audio Viewer\\Screenshots");
@@ -245,7 +245,7 @@ MainComponent::MainComponent (juce::PropertiesFile& p, Core& c, AnalysisEngine& 
     updateToggle.setTooltip ("At start-up, check GitHub for a newer Latest build (nothing else is sent)");
     updateToggle.onClick = [this] { settings.checkUpdates = updateToggle.getToggleState(); saveAll(); if (settings.checkUpdates) checkForUpdates(); };
     updateBtn.setTooltip ("A newer build is available: open the download page");
-    updateBtn.onClick = [] { juce::URL ("https://github.com/styrant/digicheck-universal/releases/tag/latest").launchInDefaultBrowser(); };
+    updateBtn.onClick = [] { juce::URL ("https://github.com/styrant/Ultimate-Audio-Viewer/releases/tag/latest").launchInDefaultBrowser(); };
     if (device != nullptr)
     {
         mixToggle.setToggleState (settings.mixBridge, juce::dontSendNotification);
@@ -280,7 +280,7 @@ MainComponent::MainComponent (juce::PropertiesFile& p, Core& c, AnalysisEngine& 
     versionLabel.setTooltip ("The version you're running");
     options.addAndMakeVisible (versionLabel);
     whatsNew.setButtonText ("What's new");
-    whatsNew.setURL (juce::URL ("https://github.com/styrant/digicheck-universal/blob/main/CHANGELOG.txt"));
+    whatsNew.setURL (juce::URL ("https://github.com/styrant/Ultimate-Audio-Viewer/blob/main/CHANGELOG.txt"));
     whatsNew.setFont (juce::FontOptions (ui::fs (12.0f)), false, juce::Justification::centredRight);
     whatsNew.setTooltip ("The change log: what each version added or fixed");
     options.addAndMakeVisible (whatsNew);
@@ -1078,7 +1078,7 @@ struct MainComponent::UpdateCheck : public juce::Thread
     void run() override
     {
         juce::String name;
-        if (auto in = juce::URL ("https://api.github.com/repos/styrant/digicheck-universal/releases/tags/latest")
+        if (auto in = juce::URL ("https://api.github.com/repos/styrant/Ultimate-Audio-Viewer/releases/tags/latest")
                           .createInputStream (juce::URL::InputStreamOptions (juce::URL::ParameterHandling::inAddress)
                                                   .withConnectionTimeoutMs (5000).withExtraHeaders ("Accept: application/vnd.github+json\r\nUser-Agent: Ultimate-Audio-Viewer")))
             name = juce::JSON::parse (in->readEntireStreamAsString()).getProperty ("name", {}).toString();

@@ -27,7 +27,10 @@ jobs:
       - name: Version
         shell: pwsh
         run: |
-          $v = "$((Get-Content VERSION -TotalCount 1).Trim()).$env:GITHUB_RUN_NUMBER"
+          # VERSION: major.minor, then the build number this minor version started at (same rule as CMakeLists.txt)
+          $lines = @(Get-Content VERSION -TotalCount 2)
+          $base = if ($lines.Count -gt 1) { [int]$lines[1].Trim() } else { 0 }
+          $v = "$($lines[0].Trim()).$([Math]::Max(0, [int]$env:GITHUB_RUN_NUMBER - $base))"
           "APP_VERSION=$v" | Out-File -Append $env:GITHUB_ENV
           Write-Host "Version $v"
 

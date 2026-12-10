@@ -1,7 +1,16 @@
 ULTIMATE AUDIO VIEWER (UAV): CHANGE LOG
 =======================================
-Newest first. One entry per commit. The version is 1.3 plus the CI build number (shown in
-Options in the app). Times are US Central (CST, UTC-6).
+Newest first. One entry per commit. The version is shown in Options in the app. Up to 1.3.75 the last
+number was the CI build number; from 1.4.0 it counts builds since the 1.4 release. Times are US Central (CST, UTC-6).
+
+1.4.0  |  Wed Dec 9, 2026  6:34 PM CST   OFFICIAL RELEASE
+  - Version 1.4.0: the first official release (everything up to 1.3.75)
+  - The repository is now styrant/Ultimate-Audio-Viewer: the update check, Manual and What's new links
+    use the new address
+  - Versions now count from each release: 1.4.0, 1.4.1, ...
+
+1.3.75  |  Mon Dec 8, 2026  2:10 AM CST
+  - Updated JUCE to 9.0.7
 
 1.3.74  |  Fri Nov 27, 2026  8:50 AM CST
   - Review fixes: the Bars analyzer redraws through the paced frame loop (no control lag); one shared

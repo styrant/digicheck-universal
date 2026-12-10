@@ -3,11 +3,21 @@ cmake_minimum_required(VERSION 3.24)   # muscriptor.cpp needs 3.24
 # Fully static MSVC runtime: the .exe runs on any Windows 10/11 PC without installers.
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
-# One version for everything (app, tools, installer, a future plugin): major.minor from the VERSION file,
-# the patch number from the CI build number (0 for local builds).
-file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" DCU_VERSION_MAJOR_MINOR LIMIT_COUNT 1)
+# One version for everything (app, tools, installer, a future plugin): major.minor from the VERSION file's
+# first line; the patch counts CI builds since the build number on its second line (0 for local builds).
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" DCU_VERSION_LINES LIMIT_COUNT 2)
+list(GET DCU_VERSION_LINES 0 DCU_VERSION_MAJOR_MINOR)
+list(LENGTH DCU_VERSION_LINES DCU_VERSION_NLINES)
+set(DCU_VERSION_BASE 0)
+if(DCU_VERSION_NLINES GREATER 1)
+    list(GET DCU_VERSION_LINES 1 DCU_VERSION_BASE)
+endif()
 if(DEFINED ENV{GITHUB_RUN_NUMBER})
-    set(DCU_VERSION "${DCU_VERSION_MAJOR_MINOR}.$ENV{GITHUB_RUN_NUMBER}")
+    math(EXPR DCU_VERSION_PATCH "$ENV{GITHUB_RUN_NUMBER} - ${DCU_VERSION_BASE}")
+    if(DCU_VERSION_PATCH LESS 0)
+        set(DCU_VERSION_PATCH 0)
+    endif()
+    set(DCU_VERSION "${DCU_VERSION_MAJOR_MINOR}.${DCU_VERSION_PATCH}")
 else()
     set(DCU_VERSION "${DCU_VERSION_MAJOR_MINOR}.0")
 endif()
